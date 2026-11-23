@@ -161,8 +161,15 @@ export function themeContentMap(
 
 /** Public-safe payload for the storefront (and JSON API). */
 export async function getPublicCompanySettings(): Promise<PublicCompanySettings> {
-  const row = await prisma.companySettings.findUnique({ where: { key: KEY } });
-  if (!row) return FALLBACK;
-  const merged = await mergeCompanySettingsSecrets(row);
-  return mapRow(merged);
+  try {
+    const row = await prisma.companySettings.findUnique({ where: { key: KEY } });
+    if (!row) return FALLBACK;
+    const merged = await mergeCompanySettingsSecrets(row);
+    return mapRow(merged);
+  } catch (err) {
+    // Never let a settings/DB failure take down the storefront or /api/company-settings.
+    // The real cause (DB connection, schema drift, ...) is visible in the server logs.
+    console.error("[company-settings] failed to load, using fallback defaults:", err);
+    return FALLBACK;
+  }
 }
