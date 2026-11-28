@@ -1,6 +1,6 @@
 # Wearo storefront (`wearo-ecommerce`)
 
-Responsive e-commerce storefront built with **Next.js 14** (App Router), **TypeScript**, **Tailwind CSS**, **Redux Toolkit**, **Framer Motion**, and **shadcn/ui**-style components. Pairs with **[wearo-ecommerce-admin](https://github.com/sonu-daryani/wearo-ecommerce-admin)** (same MongoDB + Prisma schema).
+Responsive e-commerce storefront built with **Next.js 14** (App Router), **TypeScript**, **Tailwind CSS**, **Redux Toolkit**, **Framer Motion**, and **shadcn/ui**-style components. Pairs with **[wearo-ecommerce-admin](https://github.com/sonu-daryani/wearo-ecommerce-admin)** (same Neon Postgres + Prisma schema).
 <img width="1385" height="992" alt="Screenshot 2026-04-07 at 5 46 16 PM" src="https://github.com/user-attachments/assets/ba8f615f-8dea-4e0b-b2b5-21cc89dda248" />
 
 ---
@@ -31,7 +31,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 - **Next.js 14.2** — App Router
 - **React 18** + **TypeScript**
-- **Prisma** + **MongoDB** — orders, company settings, Auth.js users
+- **Prisma** + **Neon Postgres** — orders, company settings, Auth.js users
 - **Tailwind CSS** — `src/styles/globals.css`
 - **Redux Toolkit** + **redux-persist** — cart (`src/lib/features/`)
 - **Radix UI**, **Framer Motion**, **Embla Carousel**
@@ -41,7 +41,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Payments & checkout
 
-- **Admin** configures **Stripe**, **Razorpay**, and/or **Cashfree** under **Payment settings** (App ID / publishable key + API secrets stored in MongoDB, server-only).
+- **Admin** configures **Stripe**, **Razorpay**, and/or **Cashfree** under **Payment settings** (App ID / publishable key + API secrets stored in Postgres, server-only).
 - Storefront: **`POST /api/orders/place`**, **`POST /api/payments/session`**, **`POST /api/payments/verify`**.
 - **Cashfree:** set `CASHFREE_ENV=sandbox` or `production` in `.env` (see `.env.example`).
 - Public checkout flags and keys (no secrets) come from **`GET /api/company-settings`**.
@@ -52,7 +52,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Copy **`.env.example`** → `.env`. Important variables:
 
-- **`DATABASE_URL`** — same MongoDB as the admin app (Prisma `db push` / `generate`).
+- **`DATABASE_URL`** — pooled Neon Postgres URL, same DB as the admin app; `DATABASE_URL_UNPOOLED` is the direct URL used by `prisma migrate deploy` (`npm run db:migrate`).
 - **`AUTH_SECRET`**, **`AUTH_URL`**, Google OAuth — NextAuth.
 - **`NEXT_PUBLIC_ADMIN_PORTAL_URL`** — link to admin (e.g. `http://localhost:3001`).
 
