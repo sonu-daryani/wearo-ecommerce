@@ -1,4 +1,25 @@
-# Wearo storefront (`wearo-ecommerce`)
+# Wearo storefront
+
+Responsive fashion storefront. The admin app lives in wearo-ecommerce-admin.
+
+**Live demo: [wearo-ecommerce.vercel.app](https://wearo-ecommerce.vercel.app)**
+
+[![Tour of Wearo storefront](docs/screenshots/tour.gif)](https://wearo-ecommerce.vercel.app)
+
+| Desktop | Mobile |
+| --- | --- |
+| ![Desktop](docs/screenshots/desktop.png) | <img src="docs/screenshots/mobile.png" width="220" alt="Mobile"> |
+
+**Stack:** Next.js 14 · TypeScript · Prisma · Neon Postgres · Redux Toolkit · Tailwind CSS
+
+## What it does
+
+- Product browsing and a persisted cart
+- Stripe, Razorpay and Cashfree checkout, configured from the admin
+- Auth.js sign-in with Google
+- Shares one Postgres database with the admin app
+
+## Details
 
 Responsive e-commerce storefront built with **Next.js 14** (App Router), **TypeScript**, **Tailwind CSS**, **Redux Toolkit**, **Framer Motion**, and **shadcn/ui**-style components. Pairs with **[wearo-ecommerce-admin](https://github.com/sonu-daryani/wearo-ecommerce-admin)** (same Neon Postgres + Prisma schema).
 <img width="1385" height="992" alt="Screenshot 2026-04-07 at 5 46 16 PM" src="https://github.com/user-attachments/assets/ba8f615f-8dea-4e0b-b2b5-21cc89dda248" />
